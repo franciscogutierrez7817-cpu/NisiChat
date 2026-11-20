@@ -1,57 +1,19 @@
-# 🎬 Links de Medios — NisiChat
+# media-links
 
-Pega aquí las URLs de Google Drive y luego cópialas al index.html.
-Los FILE_ID están en el enlace compartido de Drive: drive.google.com/file/d/**FILE_ID**/view
+<!-- Pega los enlaces de Google Drive directamente de "Compartir > Copiar enlace" -->
+<!-- El sitio los lee automáticamente. No necesitas cambiar nada más. -->
 
----
+## fotos
+<!-- Pega aquí los enlaces de tus fotos, uno por línea -->
+<!-- Ejemplo: https://drive.google.com/file/d/EJEMPLO1/view?usp=sharing -->
 
-## 📸 IMÁGENES
-Para usar en index.html: `https://drive.google.com/uc?export=view&id=FILE_ID`
+## videos
+<!-- Pega aquí los enlaces de tus videos, uno por línea -->
+<!-- Ejemplo: https://drive.google.com/file/d/EJEMPLO4/view?usp=sharing -->
 
-| # | Título | URL de Drive | FILE_ID |
-|---|--------|-------------|----------|
-| 1 | Colección Primavera | — | — |
-| 2 | Nude Tones | — | — |
-| 3 | Editorial Purple | — | — |
-| 4 | Sage Green | — | — |
-| 5 | Golden Hour | — | — |
-| 6 | Rose Bloom | — | — |
-
----
-
-## 🎥 VIDEOS
-Para usar en index.html: `https://drive.google.com/file/d/FILE_ID/preview`
-
-| # | Título | Tag | URL de Drive | FILE_ID |
-|---|--------|-----|-------------|----------|
-| 1 | Lookbook Otoño 2024 | Lookbook | — | — |
-| 2 | Cómo combinar colores neutros | Tutorial | — | — |
-| 3 | Detrás de cámaras — Sesión editorial | Behind the scenes | — | — |
-
----
-
-## 💎 CLUB DE FANS
-Mismo formato que Videos e Imágenes según el tipo de contenido.
-
-### Imágenes exclusivas
-| # | Título | URL de Drive | FILE_ID |
-|---|--------|-------------|----------|
-| 1 | — | — | — |
-| 2 | — | — | — |
-| 3 | — | — | — |
-
-### Videos exclusivos
-| # | Título | URL de Drive | FILE_ID |
-|---|--------|-------------|----------|
-| 1 | — | — | — |
-| 2 | — | — | — |
-
----
-
-## Cómo obtener el FILE_ID de Google Drive
-1. Abre el archivo en Google Drive
-2. Clic derecho → "Obtener enlace" o "Compartir"
-3. Copia el enlace — el FILE_ID es la parte larga entre `/d/` y `/view`:
-   `https://drive.google.com/file/d/`**1aBcDeFgHiJkLmNoPqRsTuVwXyZ**`/view`
-4. Pega el FILE_ID en la tabla de arriba
-5. Construye la URL final y pégala en index.html donde dice FILE_ID
+## club
+<!-- Pega aquí los enlaces del club de fans, uno por línea -->
+<!-- Las líneas normales se tratan como imágenes -->
+<!-- Prefija con "video:" para indicar que es un video: -->
+<!-- video:https://drive.google.com/file/d/EJEMPLO6/view?usp=sharing -->
+<!-- Ejemplo imagen: https://drive.google.com/file/d/EJEMPLO7/view?usp=sharing -->

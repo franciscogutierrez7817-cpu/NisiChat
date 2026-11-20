@@ -304,13 +304,6 @@ body {
   background-color: var(--ph-color, #f0d6d6);
 }
 
-/* Alturas distintas en cada tarjeta para simular masonry */
-.photo-card:nth-child(1) .photo-placeholder { height: 280px; }
-.photo-card:nth-child(2) .photo-placeholder { height: 200px; }
-.photo-card:nth-child(3) .photo-placeholder { height: 240px; }
-.photo-card:nth-child(4) .photo-placeholder { height: 220px; }
-.photo-card:nth-child(5) .photo-placeholder { height: 260px; }
-.photo-card:nth-child(6) .photo-placeholder { height: 200px; }
 
 /* Cuando hay imagen real, ocupa el espacio completo */
 .photo-img-wrapper img {
@@ -606,4 +599,99 @@ body {
   border-radius: 50px;
   padding: 0.15rem 0.6rem;
   margin: 0.5rem 0.9rem 0.1rem;
+}
+
+/* ============================================================
+   Lightbox
+   ============================================================ */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-content img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lightbox-content iframe {
+  width: 80vw;
+  height: 45vw;
+  max-height: 85vh;
+  border: none;
+  border-radius: 8px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  z-index: 1001;
+}
+
+.lightbox-close:hover { opacity: 1; }
+
+/* ============================================================
+   Estado vacío en grillas
+   ============================================================ */
+.empty-grid {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  padding: 3rem 0;
+  letter-spacing: 0.1em;
+  grid-column: 1 / -1;
+  column-span: all;
+}
+
+/* ============================================================
+   Video thumbnail placeholder
+   ============================================================ */
+.play-icon {
+  font-size: 2.5rem;
+  color: rgba(255,255,255,0.8);
+  pointer-events: none;
+}
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5a3535 0%, #4a3520 100%);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.video-card:hover .video-thumbnail {
+  background: linear-gradient(135deg, #6b4040 0%, #5a4028 100%);
 }
