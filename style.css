@@ -1,14 +1,17 @@
 /* ============================================================
-   Variables de color
+   Variables de color — edita aquí para cambiar la paleta
    ============================================================ */
 :root {
-  --bg-primary: #0f0f0f;
-  --bg-secondary: #1a1a1a;
-  --bg-card: #242424;
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a0a0a0;
+  --bg-primary:    #faf8f5;
+  --bg-secondary:  #fff9f6;
+  --bg-card:       #ffffff;
+  --accent:        #c9908a;
+  --accent-light:  #f0c4c4;
+  --accent-nude:   #e8c9a0;
+  --text-primary:  #2d2d2d;
+  --text-secondary:#8a8a8a;
+  --border:        #f0e8e0;
+  --shadow:        rgba(180, 130, 120, 0.12);
 }
 
 /* ============================================================
@@ -23,11 +26,16 @@
 /* ============================================================
    Base
    ============================================================ */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Lato', sans-serif;
   min-height: 100vh;
+  line-height: 1.6;
 }
 
 /* ============================================================
@@ -35,35 +43,54 @@ body {
    ============================================================ */
 .banner {
   width: 100%;
-  height: 250px;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  height: 280px;
+  background: linear-gradient(135deg, #f0c4c4 0%, #f7ddd0 50%, #f5dfc2 100%);
   position: relative;
+  overflow: hidden;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 60%, rgba(250, 248, 245, 0.35) 100%);
 }
 
 /* ============================================================
-   Contenedor de perfil
+   Sección de perfil
    ============================================================ */
-.profile-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 1rem 2rem;
+.profile-section {
   background: var(--bg-secondary);
-  position: relative;
+  padding: 0 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-layout {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  padding-top: 0;
 }
 
 /* ============================================================
    Foto de perfil
    ============================================================ */
-.profile-pic {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  border: 4px solid #fff;
-  margin-top: -75px;
-  background: linear-gradient(135deg, #7c3aed, #3b82f6);
-  overflow: hidden;
+.profile-pic-wrapper {
   flex-shrink: 0;
+  margin-top: -60px;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 24px var(--shadow);
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-nude) 100%);
+  overflow: hidden;
 }
 
 .profile-pic img {
@@ -74,76 +101,155 @@ body {
 }
 
 /* ============================================================
-   Nombre y bio
+   Info de perfil
    ============================================================ */
+.profile-info {
+  flex: 1;
+  padding-bottom: 0.5rem;
+  min-width: 0;
+}
+
 .profile-name {
-  font-size: 1.8rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
   font-weight: 700;
-  margin-top: 1rem;
   color: var(--text-primary);
+  line-height: 1.2;
+  margin-top: 1rem;
+}
+
+.profile-tagline {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 0.3rem;
 }
 
 .profile-bio {
   color: var(--text-secondary);
-  text-align: center;
-  max-width: 500px;
-  margin: 0.5rem auto 1rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  margin-top: 0.6rem;
+  max-width: 480px;
+  line-height: 1.65;
 }
 
 /* ============================================================
-   Botón editar perfil
+   Estadísticas
    ============================================================ */
-.btn-edit {
-  background: transparent;
-  border: 2px solid var(--accent);
-  color: var(--accent);
-  padding: 0.5rem 1.5rem;
-  border-radius: 20px;
-  cursor: pointer;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  transition: background 0.2s, color 0.2s;
+.profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
-.btn-edit:hover {
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 0.1rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+/* ============================================================
+   Botón Seguir
+   ============================================================ */
+.btn-follow {
+  margin-top: 1.1rem;
   background: var(--accent);
   color: #fff;
+  border: none;
+  padding: 0.5rem 1.8rem;
+  border-radius: 50px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(201, 144, 138, 0.35);
+}
+
+.btn-follow:hover {
+  background: #b8706a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 144, 138, 0.45);
 }
 
 /* ============================================================
    Navegación de pestañas
    ============================================================ */
-.tabs {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid #333;
+.tabs-nav {
   background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabs-container {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 1.5rem;
 }
 
 .tab-btn {
   background: transparent;
   border: none;
-  color: var(--text-secondary);
+  font-family: 'Playfair Display', serif;
   font-size: 1rem;
-  font-family: 'Inter', sans-serif;
-  padding: 0.75rem 2rem;
+  color: var(--text-secondary);
+  padding: 1rem 1.5rem;
   cursor: pointer;
-  border-radius: 8px;
-  transition: background 0.2s, color 0.2s;
+  position: relative;
+  transition: color 0.3s ease;
+  white-space: nowrap;
 }
 
 .tab-btn:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .tab-btn.active {
   color: var(--accent);
-  background: rgba(124, 58, 237, 0.1);
   font-weight: 600;
+}
+
+/* Línea indicadora animada */
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+  transition: left 0.3s ease, width 0.3s ease;
+  pointer-events: none;
 }
 
 /* ============================================================
@@ -157,52 +263,149 @@ body {
   display: block;
 }
 
-/* ============================================================
-   Sección de contenido
-   ============================================================ */
-.content-section {
-  max-width: 1200px;
+.content-wrapper {
+  max-width: 860px;
   margin: 0 auto;
-  padding: 2rem;
-}
-
-.content-section h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  color: var(--text-primary);
+  padding: 2rem 1.5rem 3rem;
 }
 
 /* ============================================================
-   Grilla y tarjetas de videos
+   Grilla de fotos — masonry simulada con CSS columns
+   ============================================================ */
+.photo-grid {
+  column-count: 3;
+  column-gap: 1rem;
+}
+
+.photo-card {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  background: var(--bg-card);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px var(--shadow);
+}
+
+.photo-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Placeholder de foto cuando no hay imagen */
+.photo-placeholder {
+  width: 100%;
+  /* alturas variadas para efecto masonry */
+  background-color: var(--ph-color, #f0d6d6);
+}
+
+/* Alturas distintas en cada tarjeta para simular masonry */
+.photo-card:nth-child(1) .photo-placeholder { height: 280px; }
+.photo-card:nth-child(2) .photo-placeholder { height: 200px; }
+.photo-card:nth-child(3) .photo-placeholder { height: 240px; }
+.photo-card:nth-child(4) .photo-placeholder { height: 220px; }
+.photo-card:nth-child(5) .photo-placeholder { height: 260px; }
+.photo-card:nth-child(6) .photo-placeholder { height: 200px; }
+
+/* Cuando hay imagen real, ocupa el espacio completo */
+.photo-img-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.photo-card:hover .photo-img-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Overlay al hacer hover */
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(201, 144, 138, 0.72);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photo-card:hover .photo-overlay {
+  opacity: 1;
+}
+
+.photo-overlay-icon {
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.photo-overlay-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.photo-title {
+  padding: 0.6rem 0.9rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: 'Lato', sans-serif;
+}
+
+/* ============================================================
+   Grilla de videos
    ============================================================ */
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
 }
 
 .video-card {
   background: var(--bg-card);
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .video-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 28px var(--shadow);
 }
 
-.iframe-wrapper {
+.video-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.6rem 0.9rem 0.2rem;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+}
+
+/* Aspecto ratio 16:9 */
+.video-wrapper {
   position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
+  padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  background: #1a1a1a;
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-nude) 100%);
 }
 
-.iframe-wrapper iframe {
+.video-wrapper iframe {
   position: absolute;
   top: 0;
   left: 0;
@@ -211,82 +414,143 @@ body {
   border: none;
 }
 
-/* ============================================================
-   Grilla y tarjetas de fotos
-   ============================================================ */
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+/* Placeholder visible cuando no hay iframe */
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.04em;
+  font-style: italic;
 }
 
-.photo-card {
-  background: var(--bg-card);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s;
-}
-
-.photo-card:hover {
-  transform: translateY(-4px);
-}
-
-.photo-img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  background: linear-gradient(135deg, #2a2a3e, #1a1a2e);
-}
-
-/* Placeholder visible cuando src está vacío */
-.photo-img[src=""] {
-  position: relative;
-}
-
-.photo-img[src=""]::after {
-  /* ::after no funciona en <img>; el placeholder visual viene del background */
-  content: '';
+.video-title {
+  padding: 0.5rem 0.9rem 0.85rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.4;
 }
 
 /* ============================================================
-   Título de tarjeta
+   Footer
    ============================================================ */
-.card-title {
-  padding: 0.75rem 1rem;
+.site-footer {
+  background: #f0e8e2;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 1.8rem 1rem;
+}
+
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  letter-spacing: 0.04em;
 }
 
 /* ============================================================
-   Responsive
+   Separador decorativo
    ============================================================ */
-@media (max-width: 600px) {
+.content-wrapper::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent-light), var(--accent-nude));
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+
+/* ============================================================
+   Responsive — tablet
+   ============================================================ */
+@media (max-width: 768px) {
   .banner {
-    height: 180px;
+    height: 200px;
+  }
+
+  .profile-layout {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+
+  .profile-pic-wrapper {
+    margin-top: -50px;
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-bio {
+    text-align: center;
+  }
+
+  .profile-stats {
+    justify-content: center;
+  }
+
+  .photo-grid {
+    column-count: 2;
+  }
+
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   Responsive — móvil
+   ============================================================ */
+@media (max-width: 480px) {
+  .banner {
+    height: 160px;
   }
 
   .profile-pic {
-    width: 110px;
-    height: 110px;
-    margin-top: -55px;
+    width: 120px;
+    height: 120px;
   }
 
   .profile-name {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
+  }
+
+  .profile-tagline {
+    font-size: 0.75rem;
+  }
+
+  .photo-grid {
+    column-count: 1;
   }
 
   .video-grid {
     grid-template-columns: 1fr;
   }
 
-  .photo-grid {
-    grid-template-columns: 1fr;
+  .tab-btn {
+    font-size: 0.9rem;
+    padding: 0.9rem 1rem;
   }
 
-  .tab-btn {
-    padding: 0.6rem 1.2rem;
-    font-size: 0.9rem;
+  .content-wrapper {
+    padding: 1.5rem 1rem 2.5rem;
   }
 }

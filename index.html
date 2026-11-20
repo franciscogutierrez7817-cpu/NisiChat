@@ -3,130 +3,245 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Perfil</title>
+  <!-- EDITAR: cambia el título de la pestaña del navegador -->
+  <title>Nisi — Diseño & Moda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!--
-  ============================================================
-  INSTRUCCIONES DE USO
-  ============================================================
-  NOMBRE Y BIO: Busca los comentarios "EDITAR NOMBRE" y "EDITAR BIO"
-
-  VIDEOS: Busca cada <iframe src=""> y reemplaza src con:
-    https://drive.google.com/file/d/TU_FILE_ID/preview
-
-  FOTOS: Busca cada <img src=""> y reemplaza src con:
-    https://drive.google.com/uc?export=view&id=TU_FILE_ID
-
-  El FILE_ID lo encuentras en el enlace de compartir de Google Drive.
-  ============================================================
--->
-
-  <!-- SECCIÓN PERFIL -->
-  <div class="banner"></div>
-
-  <div class="profile-container">
-    <div class="profile-pic"></div>
-
-    <!-- EDITAR NOMBRE -->
-    <h1 class="profile-name">Tu Nombre Aquí</h1>
-
-    <!-- EDITAR BIO -->
-    <p class="profile-bio">Tu descripción aquí. Cuéntale al mundo quién eres.</p>
-
-    <button class="btn-edit">Editar perfil</button>
+  <!-- ============================================================
+       BANNER
+       Para usar una imagen propia como banner, reemplaza el
+       background del .banner en style.css con:
+         background-image: url('tu-imagen.jpg');
+         background-size: cover;
+         background-position: center;
+       ============================================================ -->
+  <div class="banner">
+    <div class="banner-overlay"></div>
   </div>
 
-  <!-- NAVEGACIÓN PESTAÑAS -->
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="videos">🎬 Videos</button>
-    <button class="tab-btn" data-tab="fotos">📷 Fotos</button>
+  <!-- ============================================================
+       SECCIÓN DE PERFIL
+       ============================================================ -->
+  <section class="profile-section">
+    <div class="profile-layout">
+
+      <!-- FOTO DE PERFIL
+           Para cambiar la foto de perfil:
+           Opción A (archivo local): <img src="tu-foto.jpg" alt="Foto de perfil">
+           Opción B (Google Drive):  <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de perfil">
+           Reemplaza FILE_ID con el ID de tu archivo en Drive -->
+      <div class="profile-pic-wrapper">
+        <div class="profile-pic">
+          <!-- Descomenta y edita la línea de abajo para agregar foto de perfil -->
+          <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de perfil"> -->
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <!-- EDITAR NOMBRE: cambia el texto entre las etiquetas h1 -->
+        <h1 class="profile-name">Nisi García</h1>
+
+        <!-- EDITAR OCUPACIÓN: cambia el tagline -->
+        <p class="profile-tagline">Diseñadora &amp; Fashion Blogger</p>
+
+        <!-- EDITAR BIO: cambia la descripción (máximo 2 líneas recomendado) -->
+        <p class="profile-bio">Creando contenido donde el arte y la moda se encuentran. Inspirando estilos con visión única y pasión por el diseño.</p>
+
+        <!-- EDITAR ESTADÍSTICAS: cambia los números a tu gusto -->
+        <div class="profile-stats">
+          <div class="stat">
+            <span class="stat-number">24</span>
+            <span class="stat-label">Proyectos</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">1.2k</span>
+            <span class="stat-label">Seguidores</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-number">340</span>
+            <span class="stat-label">Siguiendo</span>
+          </div>
+        </div>
+
+        <button class="btn-follow">Seguir</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       NAVEGACIÓN DE PESTAÑAS
+       ============================================================ -->
+  <nav class="tabs-nav">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="fotos">Fotos</button>
+      <button class="tab-btn" data-tab="videos">Videos</button>
+      <div class="tab-indicator"></div>
+    </div>
   </nav>
 
-  <!-- SECCIÓN VIDEOS -->
-  <section id="videos" class="tab-content active">
-    <div class="content-section">
-      <h2>Mis Videos</h2>
-      <div class="video-grid">
+  <!-- ============================================================
+       SECCIÓN FOTOS
+       ============================================================ -->
+  <section id="fotos" class="tab-content active">
+    <div class="content-wrapper">
 
-        <div class="video-card">
-          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
-          <div class="iframe-wrapper">
-            <iframe src="" allowfullscreen></iframe>
-          </div>
-          <p class="card-title">Título del Video 1</p>
-        </div>
-
-        <div class="video-card">
-          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
-          <div class="iframe-wrapper">
-            <iframe src="" allowfullscreen></iframe>
-          </div>
-          <p class="card-title">Título del Video 2</p>
-        </div>
-
-        <div class="video-card">
-          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
-          <div class="iframe-wrapper">
-            <iframe src="" allowfullscreen></iframe>
-          </div>
-          <p class="card-title">Título del Video 3</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECCIÓN FOTOS -->
-  <section id="fotos" class="tab-content">
-    <div class="content-section">
-      <h2>Mis Fotos</h2>
+      <!-- GRILLA DE FOTOS (masonry simulada con CSS columns)
+           Para agregar una foto: copia un bloque .photo-card completo
+           Para quitar una foto: elimina el bloque .photo-card completo
+           Para cambiar una foto: reemplaza el src del <img>
+             - Google Drive: https://drive.google.com/uc?export=view&id=FILE_ID
+             - Archivo local: nombre-de-imagen.jpg -->
       <div class="photo-grid">
 
+        <!-- Foto 1: reemplaza FILE_ID con el ID de tu imagen en Drive -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 1" class="photo-img">
-          <p class="card-title">Foto 1</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 1"> -->
+            <div class="photo-placeholder" style="--ph-color: #f0d6d6;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Colección Primavera</span>
+            </div>
+          </div>
+          <!-- EDITAR: título de la foto -->
+          <p class="photo-title">Colección Primavera</p>
         </div>
 
+        <!-- Foto 2 -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 2" class="photo-img">
-          <p class="card-title">Foto 2</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 2"> -->
+            <div class="photo-placeholder" style="--ph-color: #e8c9a0;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Nude Tones</span>
+            </div>
+          </div>
+          <p class="photo-title">Nude Tones</p>
         </div>
 
+        <!-- Foto 3 -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 3" class="photo-img">
-          <p class="card-title">Foto 3</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 3"> -->
+            <div class="photo-placeholder" style="--ph-color: #d4c5e2;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Editorial Purple</span>
+            </div>
+          </div>
+          <p class="photo-title">Editorial Purple</p>
         </div>
 
+        <!-- Foto 4 -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 4" class="photo-img">
-          <p class="card-title">Foto 4</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 4"> -->
+            <div class="photo-placeholder" style="--ph-color: #c9e0d4;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Sage Green</span>
+            </div>
+          </div>
+          <p class="photo-title">Sage Green</p>
         </div>
 
+        <!-- Foto 5 -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 5" class="photo-img">
-          <p class="card-title">Foto 5</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 5"> -->
+            <div class="photo-placeholder" style="--ph-color: #f5dfc2;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Golden Hour</span>
+            </div>
+          </div>
+          <p class="photo-title">Golden Hour</p>
         </div>
 
+        <!-- Foto 6 -->
         <div class="photo-card">
-          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
-          <img src="" alt="Foto 6" class="photo-img">
-          <p class="card-title">Foto 6</p>
+          <div class="photo-img-wrapper">
+            <!-- <img src="https://drive.google.com/uc?export=view&id=FILE_ID" alt="Foto de moda 6"> -->
+            <div class="photo-placeholder" style="--ph-color: #f0c4c4;"></div>
+            <div class="photo-overlay">
+              <span class="photo-overlay-icon">&#128065;</span>
+              <span class="photo-overlay-title">Rose Bloom</span>
+            </div>
+          </div>
+          <p class="photo-title">Rose Bloom</p>
         </div>
 
-      </div>
+      </div><!-- fin .photo-grid -->
     </div>
   </section>
+
+  <!-- ============================================================
+       SECCIÓN VIDEOS
+       ============================================================ -->
+  <section id="videos" class="tab-content">
+    <div class="content-wrapper">
+
+      <!-- GRILLA DE VIDEOS
+           Para agregar un video: copia un bloque .video-card completo
+           Para quitar un video: elimina el bloque .video-card completo
+           Para cambiar un video: reemplaza FILE_ID en el src del <iframe>
+             URL del video en Drive: https://drive.google.com/file/d/FILE_ID/preview
+             El FILE_ID está en el enlace de compartir de Google Drive -->
+      <div class="video-grid">
+
+        <!-- Video 1: reemplaza FILE_ID con el ID de tu video en Drive -->
+        <div class="video-card">
+          <!-- EDITAR: categoría/tag del video -->
+          <span class="video-tag">Lookbook</span>
+          <div class="video-wrapper">
+            <!-- Descomenta y reemplaza FILE_ID para agregar el video -->
+            <!-- <iframe src="https://drive.google.com/file/d/FILE_ID/preview" allow="autoplay" allowfullscreen></iframe> -->
+            <div class="video-placeholder">&#9654; Lookbook Otoño</div>
+          </div>
+          <!-- EDITAR: título del video -->
+          <p class="video-title">Lookbook Otoño 2024</p>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card">
+          <span class="video-tag">Tutorial</span>
+          <div class="video-wrapper">
+            <!-- <iframe src="https://drive.google.com/file/d/FILE_ID/preview" allow="autoplay" allowfullscreen></iframe> -->
+            <div class="video-placeholder">&#9654; Combinaciones</div>
+          </div>
+          <p class="video-title">Cómo combinar colores neutros</p>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card">
+          <span class="video-tag">Behind the scenes</span>
+          <div class="video-wrapper">
+            <!-- <iframe src="https://drive.google.com/file/d/FILE_ID/preview" allow="autoplay" allowfullscreen></iframe> -->
+            <div class="video-placeholder">&#9654; Behind the scenes</div>
+          </div>
+          <p class="video-title">Detrás de cámaras — Sesión editorial</p>
+        </div>
+
+      </div><!-- fin .video-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       EDITAR: cambia el nombre y el año
+       ============================================================ -->
+  <footer class="site-footer">
+    <p class="footer-name">Nisi García</p>
+    <p class="footer-copy">&copy; 2025 &nbsp;&#10084;&#65039;&nbsp; Diseño &amp; Moda &nbsp;&#11088;</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
