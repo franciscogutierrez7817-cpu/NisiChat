@@ -2,16 +2,16 @@
    Variables de color — edita aquí para cambiar la paleta
    ============================================================ */
 :root {
-  --bg-primary:    #faf8f5;
-  --bg-secondary:  #fff9f6;
-  --bg-card:       #ffffff;
+  --bg-primary:    #1a1614;
+  --bg-secondary:  #221e1b;
+  --bg-card:       #2e2723;
   --accent:        #c9908a;
-  --accent-light:  #f0c4c4;
-  --accent-nude:   #e8c9a0;
-  --text-primary:  #2d2d2d;
-  --text-secondary:#8a8a8a;
-  --border:        #f0e8e0;
-  --shadow:        rgba(180, 130, 120, 0.12);
+  --accent-light:  #d4a098;
+  --accent-nude:   #c8a882;
+  --text-primary:  #f0ebe6;
+  --text-secondary:#9e9088;
+  --border:        #3d3530;
+  --shadow:        rgba(0, 0, 0, 0.35);
 }
 
 /* ============================================================
@@ -44,7 +44,7 @@ body {
 .banner {
   width: 100%;
   height: 280px;
-  background: linear-gradient(135deg, #f0c4c4 0%, #f7ddd0 50%, #f5dfc2 100%);
+  background: linear-gradient(135deg, #6b3a3a 0%, #5a3d2b 50%, #4a3520 100%);
   position: relative;
   overflow: hidden;
 }
@@ -52,7 +52,7 @@ body {
 .banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 60%, rgba(250, 248, 245, 0.35) 100%);
+  background: linear-gradient(to bottom, transparent 60%, rgba(26, 22, 20, 0.5) 100%);
 }
 
 /* ============================================================
@@ -87,7 +87,7 @@ body {
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  border: 4px solid #ffffff;
+  border: 4px solid #3d3530;
   box-shadow: 0 6px 24px var(--shadow);
   background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-nude) 100%);
   overflow: hidden;
@@ -190,7 +190,7 @@ body {
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 14px rgba(201, 144, 138, 0.35);
+  box-shadow: 0 4px 18px rgba(201, 144, 138, 0.4);
 }
 
 .btn-follow:hover {
@@ -402,7 +402,7 @@ body {
   padding-bottom: 56.25%;
   height: 0;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-nude) 100%);
+  background: linear-gradient(135deg, #5a3535 0%, #4a3520 100%);
 }
 
 .video-wrapper iframe {
@@ -423,7 +423,7 @@ body {
   justify-content: center;
   font-family: 'Playfair Display', serif;
   font-size: 0.95rem;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255,255,255,0.7);
   letter-spacing: 0.04em;
   font-style: italic;
 }
@@ -441,7 +441,7 @@ body {
    Footer
    ============================================================ */
 .site-footer {
-  background: #f0e8e2;
+  background: #161210;
   border-top: 1px solid var(--border);
   text-align: center;
   padding: 1.8rem 1rem;
