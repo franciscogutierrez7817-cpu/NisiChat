@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  ============================================================
+  INSTRUCCIONES DE USO
+  ============================================================
+  NOMBRE Y BIO: Busca los comentarios "EDITAR NOMBRE" y "EDITAR BIO"
+
+  VIDEOS: Busca cada <iframe src=""> y reemplaza src con:
+    https://drive.google.com/file/d/TU_FILE_ID/preview
+
+  FOTOS: Busca cada <img src=""> y reemplaza src con:
+    https://drive.google.com/uc?export=view&id=TU_FILE_ID
+
+  El FILE_ID lo encuentras en el enlace de compartir de Google Drive.
+  ============================================================
+-->
+
+  <!-- SECCIÓN PERFIL -->
+  <div class="banner"></div>
+
+  <div class="profile-container">
+    <div class="profile-pic"></div>
+
+    <!-- EDITAR NOMBRE -->
+    <h1 class="profile-name">Tu Nombre Aquí</h1>
+
+    <!-- EDITAR BIO -->
+    <p class="profile-bio">Tu descripción aquí. Cuéntale al mundo quién eres.</p>
+
+    <button class="btn-edit">Editar perfil</button>
+  </div>
+
+  <!-- NAVEGACIÓN PESTAÑAS -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="videos">🎬 Videos</button>
+    <button class="tab-btn" data-tab="fotos">📷 Fotos</button>
+  </nav>
+
+  <!-- SECCIÓN VIDEOS -->
+  <section id="videos" class="tab-content active">
+    <div class="content-section">
+      <h2>Mis Videos</h2>
+      <div class="video-grid">
+
+        <div class="video-card">
+          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
+          <div class="iframe-wrapper">
+            <iframe src="" allowfullscreen></iframe>
+          </div>
+          <p class="card-title">Título del Video 1</p>
+        </div>
+
+        <div class="video-card">
+          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
+          <div class="iframe-wrapper">
+            <iframe src="" allowfullscreen></iframe>
+          </div>
+          <p class="card-title">Título del Video 2</p>
+        </div>
+
+        <div class="video-card">
+          <!-- Para insertar un video de Google Drive, reemplaza el src del iframe con: https://drive.google.com/file/d/FILE_ID/preview donde FILE_ID es el ID de tu archivo en Drive -->
+          <div class="iframe-wrapper">
+            <iframe src="" allowfullscreen></iframe>
+          </div>
+          <p class="card-title">Título del Video 3</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN FOTOS -->
+  <section id="fotos" class="tab-content">
+    <div class="content-section">
+      <h2>Mis Fotos</h2>
+      <div class="photo-grid">
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 1" class="photo-img">
+          <p class="card-title">Foto 1</p>
+        </div>
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 2" class="photo-img">
+          <p class="card-title">Foto 2</p>
+        </div>
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 3" class="photo-img">
+          <p class="card-title">Foto 3</p>
+        </div>
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 4" class="photo-img">
+          <p class="card-title">Foto 4</p>
+        </div>
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 5" class="photo-img">
+          <p class="card-title">Foto 5</p>
+        </div>
+
+        <div class="photo-card">
+          <!-- Para mostrar una imagen de Google Drive, usa: https://drive.google.com/uc?export=view&id=FILE_ID -->
+          <img src="" alt="Foto 6" class="photo-img">
+          <p class="card-title">Foto 6</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
