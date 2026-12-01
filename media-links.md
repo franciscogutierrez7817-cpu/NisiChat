@@ -9,7 +9,7 @@
 
 ## videos
 <!-- Pega aquí los enlaces de tus videos, uno por línea -->
-<!-- Ejemplo: https://drive.google.com/file/d/EJEMPLO4/view?usp=sharing -->
+<!-- Ejemplo:  -->
 
 ## club
 <!-- Pega aquí los enlaces del club de fans, uno por línea -->
