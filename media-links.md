@@ -10,6 +10,11 @@
 ## videos
 <!-- Pega aquí los enlaces de tus videos, uno por línea -->
 <!-- Ejemplo:  -->
+https://drive.google.com/file/d/1OOYlXTHWhZbbGVdhxO8qSG3fOrSVtacT/view?usp=sharing
+https://drive.google.com/file/d/1yQXpZCXUhXCLxWoaBMvVFJF-SSp_2Sx7/view?usp=sharing
+https://drive.google.com/file/d/1TmWXrZ5-Dspii5oUB900gd-6WKAsW9-d/view?usp=sharing
+https://drive.google.com/file/d/1TpaTCPnefpTGiktstCY6QglTqXSv4chY/view?usp=sharing
+https://drive.google.com/file/d/115bNXyVRqdrtaTJawvVazdhlfwNO3Tqj/view?usp=sharing
 
 ## club
 <!-- Pega aquí los enlaces del club de fans, uno por línea -->
