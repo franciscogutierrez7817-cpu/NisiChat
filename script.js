@@ -60,13 +60,14 @@ document.addEventListener('DOMContentLoaded', () => {
     closeBtn.addEventListener('click', closeLightbox);
 
     if (type === 'image') {
-      const img = document.createElement('img');
-      img.alt = 'Imagen ampliada';
-      img.setAttribute('oncontextmenu', 'return false');
-      // Asignar src vía JS para no exponer en HTML
-      img.src = url;
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('allow', '');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+      iframe.setAttribute('frameborder', '0');
+      iframe.src = url;
       content.appendChild(closeBtn);
-      content.appendChild(img);
+      content.appendChild(iframe);
     } else {
       const iframe = document.createElement('iframe');
       iframe.setAttribute('allow', 'autoplay');
@@ -170,35 +171,40 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildEmbedUrl(type, originalUrl) {
     const fileId = extractFileId(originalUrl);
     if (!fileId) return null;
-    if (type === 'video') {
-      return 'https://drive.google.com/file/d/' + fileId + '/preview';
-    } else {
-      return 'https://drive.google.com/uc?export=view&id=' + fileId;
-    }
+    // Tanto fotos como videos usan /preview — es el único endpoint
+    // que Drive permite embeber sin autenticación
+    return 'https://drive.google.com/file/d/' + fileId + '/preview';
   }
 
   function createPhotoCard(embedUrl) {
     const card = document.createElement('div');
     card.className = 'photo-card';
-    card.dataset.src = embedUrl;
-    card.dataset.type = 'image';
 
     const wrapper = document.createElement('div');
     wrapper.className = 'photo-img-wrapper';
 
-    const img = document.createElement('img');
-    img.alt = 'Foto';
-    img.loading = 'lazy';
-    img.src = embedUrl;
+    // iframe de preview — único método fiable con Drive público
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.setAttribute('allow', '');
 
+    // Capa de clic encima del iframe
+    const clickLayer = document.createElement('div');
+    clickLayer.className = 'photo-click-layer';
+
+    // Overlay hover
     const overlay = document.createElement('div');
     overlay.className = 'photo-overlay';
     const icon = document.createElement('span');
     icon.className = 'photo-overlay-icon';
-    icon.textContent = '\u29C2'; // ⤢
+    icon.textContent = '\u{1F50D}';
     overlay.appendChild(icon);
 
-    wrapper.appendChild(img);
+    wrapper.appendChild(iframe);
+    wrapper.appendChild(clickLayer);
     wrapper.appendChild(overlay);
     card.appendChild(wrapper);
 
@@ -278,11 +284,13 @@ document.addEventListener('DOMContentLoaded', () => {
     cover.className = 'album-card__cover';
 
     if (album.photos.length > 0) {
-      const img = document.createElement('img');
-      img.src = buildEmbedUrl('image', album.photos[0].url);
-      img.alt = album.name;
-      img.loading = 'lazy';
-      cover.appendChild(img);
+      const iframe = document.createElement('iframe');
+      iframe.src = buildEmbedUrl('image', album.photos[0].url);
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('tabindex', '-1');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.setAttribute('allow', '');
+      cover.appendChild(iframe);
     } else {
       cover.classList.add('album-card__cover--empty');
       const span = document.createElement('span');
