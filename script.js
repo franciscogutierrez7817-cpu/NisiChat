@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ============================================================ */
   let lightboxOverlay = null;
 
-  function openLightbox(type, url) {
+  function openLightbox(type, url, orientation) {
     // Eliminar lightbox previo si existe
     closeLightbox();
 
@@ -47,6 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const content = document.createElement('div');
     content.className = 'lightbox-content';
+    if (orientation === 'horizontal') {
+      content.classList.add('lightbox-content--horizontal');
+    }
     // Detener propagación para no cerrar al clicar dentro del contenido
     content.addEventListener('click', e => e.stopPropagation());
 
@@ -110,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function parseMediaLinks(text) {
     const sections = { fotos: [], videos: [], club: [] };
     let currentSection = null;
+    let currentAlbum = null;
 
     const lines = text.split('\n');
     for (const rawLine of lines) {
@@ -119,10 +123,31 @@ document.addEventListener('DOMContentLoaded', () => {
       const sectionMatch = line.match(/^##\s+(fotos|videos|club)\s*$/i);
       if (sectionMatch) {
         currentSection = sectionMatch[1].toLowerCase();
+        currentAlbum = null;
         continue;
       }
 
       if (!currentSection) continue;
+
+      // Dentro de la sección fotos: detectar ### album: Nombre
+      if (currentSection === 'fotos') {
+        const albumMatch = line.match(/^###\s+album:\s*(.+)$/i);
+        if (albumMatch) {
+          currentAlbum = { name: albumMatch[1].trim(), photos: [] };
+          sections.fotos.push(currentAlbum);
+          continue;
+        }
+        // URL de Drive en sección fotos
+        if (line.startsWith('https://drive.google.com')) {
+          if (!currentAlbum) {
+            // Retrocompatibilidad: sin ### album declarado, crear uno genérico
+            currentAlbum = { name: 'Fotos', photos: [] };
+            sections.fotos.push(currentAlbum);
+          }
+          currentAlbum.photos.push({ type: 'image', url: line });
+        }
+        continue;
+      }
 
       // Líneas con prefijo video: en la sección club
       if (currentSection === 'club' && line.startsWith('video:')) {
@@ -133,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
         continue;
       }
 
-      // Líneas que son URLs de Drive
+      // Líneas que son URLs de Drive (para videos y club imágenes)
       if (line.startsWith('https://drive.google.com')) {
         sections[currentSection].push({ type: currentSection === 'videos' ? 'video' : 'image', url: line });
       }
@@ -181,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return card;
   }
 
-  function createVideoCard(embedUrl) {
+  function createVideoCard(embedUrl, orientation) {
     const card = document.createElement('div');
     card.className = 'video-card';
     card.dataset.src = embedUrl;
@@ -215,7 +240,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.appendChild(clickLayer);
     card.appendChild(playOverlay);
 
-    card.addEventListener('click', () => openLightbox('video', embedUrl));
+    card.addEventListener('click', () => openLightbox('video', embedUrl, orientation));
     return card;
   }
 
@@ -231,9 +256,117 @@ document.addEventListener('DOMContentLoaded', () => {
     for (const item of items) {
       const embedUrl = buildEmbedUrl(item.type, item.url);
       if (!embedUrl) continue;
-      const card = item.type === 'video' ? createVideoCard(embedUrl) : createPhotoCard(embedUrl);
+      let card;
+      if (item.type === 'video') {
+        const orientation = gridEl.id === 'grid-club-videos' ? 'horizontal' : undefined;
+        card = createVideoCard(embedUrl, orientation);
+      } else {
+        card = createPhotoCard(embedUrl);
+      }
       gridEl.appendChild(card);
     }
+  }
+
+  /* ============================================================
+     Sistema de álbumes
+     ============================================================ */
+  function createAlbumCard(album, gridEl, albums) {
+    const card = document.createElement('div');
+    card.className = 'album-card';
+
+    const cover = document.createElement('div');
+    cover.className = 'album-card__cover';
+
+    if (album.photos.length > 0) {
+      const img = document.createElement('img');
+      img.src = buildEmbedUrl('image', album.photos[0].url);
+      img.alt = album.name;
+      img.loading = 'lazy';
+      cover.appendChild(img);
+    } else {
+      cover.classList.add('album-card__cover--empty');
+      const span = document.createElement('span');
+      span.textContent = 'Próximamente ✦';
+      cover.appendChild(span);
+    }
+
+    const info = document.createElement('div');
+    info.className = 'album-card__info';
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'album-card__name';
+    nameSpan.textContent = album.name;
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'album-card__count';
+    countSpan.textContent = album.photos.length + ' fotos';
+
+    info.appendChild(nameSpan);
+    info.appendChild(countSpan);
+
+    card.appendChild(cover);
+    card.appendChild(info);
+
+    card.addEventListener('click', () => openAlbumView(album, gridEl, albums));
+    return card;
+  }
+
+  function openAlbumView(album, gridEl, albums) {
+    gridEl.innerHTML = '';
+
+    const albumView = document.createElement('div');
+    albumView.className = 'album-view';
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'album-view__header';
+
+    const backBtn = document.createElement('button');
+    backBtn.className = 'album-view__back';
+    backBtn.textContent = '← Volver';
+    backBtn.addEventListener('click', () => renderAlbumGrid(gridEl, albums));
+
+    const title = document.createElement('h2');
+    title.className = 'album-view__title';
+    title.textContent = album.name;
+
+    const countSpan = document.createElement('span');
+    countSpan.className = 'album-view__count';
+    countSpan.textContent = album.photos.length + ' fotos';
+
+    header.appendChild(backBtn);
+    header.appendChild(title);
+    header.appendChild(countSpan);
+
+    // Photos area
+    const photosDiv = document.createElement('div');
+    photosDiv.className = 'album-view__photos photo-grid';
+
+    if (album.photos.length > 0) {
+      for (const p of album.photos) {
+        const embedUrl = buildEmbedUrl('image', p.url);
+        if (embedUrl) photosDiv.appendChild(createPhotoCard(embedUrl));
+      }
+    } else {
+      const empty = document.createElement('p');
+      empty.className = 'empty-grid';
+      empty.textContent = 'Próximamente ✦';
+      photosDiv.appendChild(empty);
+    }
+
+    albumView.appendChild(header);
+    albumView.appendChild(photosDiv);
+    gridEl.appendChild(albumView);
+  }
+
+  function renderAlbumGrid(gridEl, albums) {
+    gridEl.innerHTML = '';
+    const albumGrid = document.createElement('div');
+    albumGrid.className = 'album-grid';
+    for (const album of albums) {
+      albumGrid.appendChild(createAlbumCard(album, gridEl, albums));
+    }
+    gridEl.appendChild(albumGrid);
   }
 
   /* ============================================================
@@ -303,7 +436,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const sections = parseMediaLinks(text);
 
       const gridFotos = document.getElementById('grid-fotos');
-      if (gridFotos) renderGrid(gridFotos, sections.fotos);
+      if (gridFotos) renderAlbumGrid(gridFotos, sections.fotos);
 
       const gridVideos = document.getElementById('grid-videos');
       if (gridVideos) renderGrid(gridVideos, sections.videos);

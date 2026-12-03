@@ -94,15 +94,76 @@
   <!-- Sección club -->
   <section id="club" class="tab-content">
     <div class="content-wrapper">
-      <div class="club-banner">
-        <span class="club-banner-icon">&#10022;</span>
-        <p class="club-banner-title">Contenido Exclusivo para Miembros</p>
-        <p class="club-banner-sub">Suscríbete para acceder a contenido especial</p>
+
+      <!-- MURO DE PAGO — visible cuando no está desbloqueado -->
+      <div class="club-paywall" id="club-paywall">
+        <div class="paywall-card">
+          <span class="paywall-star">✦</span>
+          <h2 class="paywall-title">Club de Fans Exclusivo</h2>
+          <p class="paywall-desc">Accede a fotos y videos exclusivos por solo <strong>$5.99 USD al mes</strong>.</p>
+
+          <div class="paywall-steps">
+            <div class="paywall-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Realiza tu pago de <strong>$5.99 USD</strong> vía PayPal</span>
+            </div>
+            <div class="paywall-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Escríbeme a mi página de Facebook con tu comprobante y te envío el código de acceso</span>
+            </div>
+            <div class="paywall-step">
+              <span class="step-num">3</span>
+              <span class="step-text">Ingresa el código aquí abajo y disfruta el contenido</span>
+            </div>
+          </div>
+
+          <a class="btn-paypal"
+             href="https://www.paypal.me/linaresnisi375/5.99"
+             target="_blank"
+             rel="noopener noreferrer">
+            <svg class="paypal-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106zm14.146-14.42a3.35 3.35 0 0 0-.607-.541c-.013.076-.026.175-.041.254-.59 3.025-2.566 6.082-8.558 6.082H9.828l-1.167 7.396h3.28c.457 0 .846-.332.918-.784l.038-.196.73-4.63.047-.254a.932.932 0 0 1 .918-.784h.578c3.741 0 6.671-1.52 7.526-5.914.355-1.83.172-3.356-.574-4.629z"/>
+            </svg>
+            Pagar $5.99 USD con PayPal
+          </a>
+
+          <a class="btn-facebook"
+             href="https://www.facebook.com/profile.php?id=61596617541137"
+             target="_blank"
+             rel="noopener noreferrer">
+            &#128172; Enviar comprobante por Facebook
+          </a>
+
+          <div class="paywall-code-block">
+            <label class="code-label" for="club-code-input">¿Ya tienes tu código? Ingrésalo aquí:</label>
+            <div class="code-input-row">
+              <input
+                type="password"
+                id="club-code-input"
+                class="code-input"
+                placeholder="Código de acceso"
+                autocomplete="off"
+                maxlength="30"
+              />
+              <button class="btn-unlock" id="btn-unlock">Desbloquear</button>
+            </div>
+            <p class="code-error" id="code-error"></p>
+          </div>
+        </div>
       </div>
-      <h2 class="club-section-title">Galería Exclusiva</h2>
-      <div class="photo-grid" id="grid-club-fotos"></div>
-      <h2 class="club-section-title" style="margin-top:2rem">Videos Exclusivos</h2>
-      <div class="video-grid" id="grid-club-videos"></div>
+
+      <!-- CONTENIDO EXCLUSIVO — oculto hasta desbloquear -->
+      <div class="club-content" id="club-content" style="display:none">
+        <div class="club-unlocked-banner">
+          <span>✦</span> Bienvenida al Club Exclusivo <span>✦</span>
+          <button class="btn-lock" id="btn-lock" title="Cerrar sesión del club">Salir</button>
+        </div>
+        <h2 class="club-section-title">Galería Exclusiva</h2>
+        <div class="photo-grid" id="grid-club-fotos"></div>
+        <h2 class="club-section-title" style="margin-top:2rem">Videos Exclusivos</h2>
+        <div class="video-grid video-grid--horizontal" id="grid-club-videos"></div>
+      </div>
+
     </div>
   </section>
 
