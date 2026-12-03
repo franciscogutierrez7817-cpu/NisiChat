@@ -190,15 +190,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const wrapper = document.createElement('div');
     wrapper.className = 'video-wrapper';
 
-    const thumbnail = document.createElement('div');
-    thumbnail.className = 'video-thumbnail';
+    // iframe como miniatura (sin autoplay, bloqueado para interacción)
+    const iframe = document.createElement('iframe');
+    iframe.src = embedUrl;
+    iframe.setAttribute('allow', '');
+    iframe.setAttribute('frameborder', '0');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.setAttribute('aria-hidden', 'true');
+    wrapper.appendChild(iframe);
 
+    // Capa transparente encima para capturar el clic
+    const clickLayer = document.createElement('div');
+    clickLayer.className = 'video-click-layer';
+
+    // Icono de play
+    const playOverlay = document.createElement('div');
+    playOverlay.className = 'video-play-overlay';
     const playIcon = document.createElement('span');
     playIcon.className = 'play-icon';
     playIcon.textContent = '\u25B6';
-    thumbnail.appendChild(playIcon);
-    wrapper.appendChild(thumbnail);
+    playOverlay.appendChild(playIcon);
+
     card.appendChild(wrapper);
+    card.appendChild(clickLayer);
+    card.appendChild(playOverlay);
 
     card.addEventListener('click', () => openLightbox('video', embedUrl));
     return card;
@@ -219,6 +234,64 @@ document.addEventListener('DOMContentLoaded', () => {
       const card = item.type === 'video' ? createVideoCard(embedUrl) : createPhotoCard(embedUrl);
       gridEl.appendChild(card);
     }
+  }
+
+  /* ============================================================
+     Club de Fans — muro de pago con código de acceso
+     ============================================================ */
+  const CLUB_CODE = 'VALENISI599';
+  const STORAGE_KEY = 'club_unlocked';
+
+  const paywall     = document.getElementById('club-paywall');
+  const clubContent = document.getElementById('club-content');
+  const codeInput   = document.getElementById('club-code-input');
+  const btnUnlock   = document.getElementById('btn-unlock');
+  const btnLock     = document.getElementById('btn-lock');
+  const codeError   = document.getElementById('code-error');
+
+  function showClubContent() {
+    if (paywall)     paywall.style.display     = 'none';
+    if (clubContent) clubContent.style.display = 'block';
+  }
+
+  function showPaywall() {
+    if (paywall)     paywall.style.display     = 'block';
+    if (clubContent) clubContent.style.display = 'none';
+    sessionStorage.removeItem(STORAGE_KEY);
+  }
+
+  // Verificar si ya estaba desbloqueado en esta sesión
+  if (sessionStorage.getItem(STORAGE_KEY) === '1') {
+    showClubContent();
+  }
+
+  if (btnUnlock) {
+    btnUnlock.addEventListener('click', () => {
+      const val = codeInput ? codeInput.value.trim() : '';
+      if (val === CLUB_CODE) {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+        if (codeError) codeError.textContent = '';
+        showClubContent();
+      } else {
+        if (codeError) {
+          codeError.textContent = 'Código incorrecto. Verifica con Nisi en Facebook.';
+        }
+        if (codeInput) {
+          codeInput.classList.add('input-error');
+          setTimeout(() => codeInput.classList.remove('input-error'), 600);
+        }
+      }
+    });
+  }
+
+  if (codeInput) {
+    codeInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') btnUnlock && btnUnlock.click();
+    });
+  }
+
+  if (btnLock) {
+    btnLock.addEventListener('click', showPaywall);
   }
 
   fetch('media-links.md')

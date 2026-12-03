@@ -357,12 +357,12 @@ body {
 }
 
 /* ============================================================
-   Grilla de videos
+   Grilla de videos — tarjetas verticales (9:16)
    ============================================================ */
 .video-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
 }
 
 .video-card {
@@ -371,11 +371,78 @@ body {
   overflow: hidden;
   box-shadow: 0 2px 12px var(--shadow);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
 }
 
 .video-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 28px var(--shadow);
+}
+
+/* Proporción 9:16 */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 177.78%; /* 16/9 * 100 */
+  height: 0;
+  overflow: hidden;
+  background: #111;
+  pointer-events: none; /* bloquea interacción con el iframe miniatura */
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  pointer-events: none;
+}
+
+/* Capa transparente encima del iframe para capturar el clic en la tarjeta */
+.video-click-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.video-card:hover .video-click-layer {
+  background: rgba(201, 144, 138, 0.18);
+}
+
+/* Icono de play centrado */
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.play-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 2px solid rgba(255,255,255,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #fff;
+  backdrop-filter: blur(2px);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.video-card:hover .play-icon {
+  transform: scale(1.12);
+  background: rgba(201, 144, 138, 0.75);
 }
 
 .video-tag {
@@ -387,38 +454,6 @@ body {
   padding: 0.6rem 0.9rem 0.2rem;
   font-family: 'Lato', sans-serif;
   font-weight: 700;
-}
-
-/* Aspecto ratio 16:9 */
-.video-wrapper {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-  background: linear-gradient(135deg, #5a3535 0%, #4a3520 100%);
-}
-
-.video-wrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* Placeholder visible cuando no hay iframe */
-.video-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 0.95rem;
-  color: rgba(255,255,255,0.7);
-  letter-spacing: 0.04em;
-  font-style: italic;
 }
 
 .video-title {
@@ -505,7 +540,7 @@ body {
   }
 
   .video-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -535,7 +570,7 @@ body {
   }
 
   .video-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .tab-btn {
@@ -549,34 +584,255 @@ body {
 }
 
 /* ============================================================
-   Club de Fans
+   Club de Fans — Paywall
    ============================================================ */
-.club-banner {
-  background: linear-gradient(135deg, #2d1a24 0%, #1e1428 50%, #141e2d 100%);
-  border: 1px solid rgba(200, 168, 130, 0.25);
-  padding: 2rem 1.5rem;
-  text-align: center;
-  border-radius: 14px;
-  margin-bottom: 2rem;
+.club-paywall {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 2rem;
 }
 
-.club-banner-icon {
-  font-size: 2rem;
+.paywall-card {
+  background: linear-gradient(160deg, #2a1a22 0%, #1c1428 55%, #131c2a 100%);
+  border: 1px solid rgba(200, 168, 130, 0.22);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+
+.paywall-star {
+  font-size: 2.2rem;
   color: var(--accent);
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
-.club-banner-title {
+.paywall-title {
   font-family: 'Playfair Display', serif;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.paywall-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.paywall-desc strong {
+  color: var(--accent-nude);
+}
+
+/* Pasos */
+.paywall-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.paywall-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.1rem;
+}
+
+.step-text {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.step-text strong {
   color: var(--text-primary);
 }
 
-.club-banner-sub {
-  font-size: 0.85rem;
+/* Botón PayPal */
+.btn-paypal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #0070ba;
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.75rem 1.8rem;
+  border-radius: 50px;
+  width: 100%;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 18px rgba(0, 112, 186, 0.4);
+  margin-bottom: 0.85rem;
+}
+
+.btn-paypal:hover {
+  background: #005ea6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(0, 112, 186, 0.5);
+}
+
+.paypal-logo {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Botón Facebook */
+.btn-facebook {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--accent-nude);
+  text-decoration: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  width: 100%;
+  border: 1px solid rgba(200, 168, 130, 0.35);
+  transition: background 0.25s ease, border-color 0.25s ease;
+  margin-bottom: 2rem;
+}
+
+.btn-facebook:hover {
+  background: rgba(200, 168, 130, 0.08);
+  border-color: rgba(200, 168, 130, 0.6);
+}
+
+/* Bloque de código */
+.paywall-code-block {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.code-label {
+  display: block;
+  font-size: 0.82rem;
   color: var(--text-secondary);
-  margin-top: 0.4rem;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+.code-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.code-input {
+  flex: 1;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  padding: 0.6rem 0.9rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.code-input:focus {
+  border-color: var(--accent);
+}
+
+.code-input.input-error {
+  border-color: #e05555;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+.btn-unlock {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.btn-unlock:hover {
+  background: #b8706a;
+  transform: translateY(-1px);
+}
+
+.code-error {
+  font-size: 0.8rem;
+  color: #e07070;
+  margin-top: 0.5rem;
+  min-height: 1.2rem;
+}
+
+/* Club desbloqueado */
+.club-unlocked-banner {
+  background: linear-gradient(135deg, #2d1a24 0%, #1e1428 50%, #141e2d 100%);
+  border: 1px solid rgba(200, 168, 130, 0.25);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  margin-bottom: 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--accent-nude);
+  text-align: center;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-lock {
+  background: transparent;
+  border: 1px solid rgba(200, 168, 130, 0.35);
+  color: var(--text-secondary);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  margin-left: 0.5rem;
+}
+
+.btn-lock:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .club-section-title {
@@ -634,9 +890,10 @@ body {
 }
 
 .lightbox-content iframe {
-  width: 80vw;
-  height: 45vw;
-  max-height: 85vh;
+  width: min(90vw, 420px);
+  height: min(90vh, 747px);
+  /* mantiene 9:16 sin exceder la pantalla */
+  aspect-ratio: 9 / 16;
   border: none;
   border-radius: 8px;
 }
